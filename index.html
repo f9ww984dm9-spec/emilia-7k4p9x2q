@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Emilia</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: linear-gradient(145deg, #171322, #2b1d38, #171322);
+    color: #fff;
+    overflow: hidden;
+  }
+  .card {
+    width: min(90%, 430px);
+    padding: 42px 24px;
+    text-align: center;
+    border-radius: 28px;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.13);
+    box-shadow: 0 20px 70px rgba(0,0,0,.35);
+    backdrop-filter: blur(12px);
+  }
+  .sparkle { font-size: 28px; margin-bottom: 12px; }
+  h1 { margin: 0 0 10px; font-size: 30px; font-weight: 700; }
+  .subtitle { margin: 0 0 30px; opacity: .78; font-size: 16px; }
+  .label { font-size: 13px; text-transform: uppercase; letter-spacing: 3px; opacity: .6; }
+  .timer {
+    margin-top: 14px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+  .unit {
+    padding: 14px 4px;
+    border-radius: 16px;
+    background: rgba(255,255,255,.07);
+  }
+  .number { display:block; font-size: 27px; font-weight: 700; }
+  .unit small { opacity:.55; font-size:11px; }
+  .footer { margin-top: 28px; font-size: 13px; opacity: .55; }
+</style>
+</head>
+<body>
+  <main class="card">
+    <div class="sparkle">✦</div>
+    <h1>¿Estás preparada, Emilia?</h1>
+    <p class="subtitle">La búsqueda está por comenzar...</p>
+
+    <div class="label">Tiempo restante</div>
+    <div class="timer">
+      <div class="unit"><span class="number" id="days">--</span><small>DÍAS</small></div>
+      <div class="unit"><span class="number" id="hours">--</span><small>HORAS</small></div>
+      <div class="unit"><span class="number" id="minutes">--</span><small>MIN</small></div>
+      <div class="unit"><span class="number" id="seconds">--</span><small>SEG</small></div>
+    </div>
+
+    <div class="footer">15 de agosto · El comienzo</div>
+  </main>
+
+<script>
+  // Cuenta regresiva hasta el 15 de agosto de 2026 a las 00:00,
+  // usando la hora local del teléfono.
+  const target = new Date(2026, 7, 15, 0, 0, 0);
+
+  function updateTimer() {
+    const now = new Date();
+    let diff = target - now;
+
+    if (diff <= 0) {
+      document.getElementById("days").textContent = "00";
+      document.getElementById("hours").textContent = "00";
+      document.getElementById("minutes").textContent = "00";
+      document.getElementById("seconds").textContent = "00";
+      return;
+    }
+
+    const second = 1000;
+    const minute = second * 60;
+    const hour = minute * 60;
+    const day = hour * 24;
+
+    const days = Math.floor(diff / day);
+    diff %= day;
+    const hours = Math.floor(diff / hour);
+    diff %= hour;
+    const minutes = Math.floor(diff / minute);
+    const seconds = Math.floor((diff % minute) / second);
+
+    document.getElementById("days").textContent = String(days).padStart(2, "0");
+    document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+    document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+    document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+  }
+
+  updateTimer();
+  setInterval(updateTimer, 1000);
+</script>
+</body>
+</html>
